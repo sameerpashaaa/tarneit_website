@@ -60,13 +60,7 @@ export default function ScrollytellingSection() {
     drawFrame(currentFrameRef.current);
   }, [drawFrame]);
 
-  // Preload frames
-  useEffect(() => {
-    // Optimization: skip preloading 160 frames on mobile, as we display a static hero
-    if (window.innerWidth < 768) {
-      setIsLoaded(true);
-      return;
-    }
+    // Preload frames
 
     let loaded = 0;
     const imgs: HTMLImageElement[] = [];
@@ -171,74 +165,15 @@ export default function ScrollytellingSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-auto md:h-[700vh]"
+      className="relative w-full h-[700vh]"
       style={{ marginTop: 0 }}
       id="scrollytelling-container"
     >
-      {/* ─── Mobile Static Hero (Visible only on < 768px) ─── */}
-      <div className="block md:hidden relative pt-[90px] pb-16 px-6 bg-brand-surface overflow-hidden">
-        <div className="absolute inset-0 bg-brand-primary-90/20 pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col items-center text-center">
-          {/* Elegant circular emblem */}
-          <div className="w-20 h-20 rounded-full border-4 border-brand-primary bg-brand-primary shadow-lg flex items-center justify-center mb-6 mt-4">
-            <span className="text-white font-serif text-2xl font-bold tracking-wider">TFM</span>
-          </div>
-
-          {/* Structured Branding */}
-          <h1 className="font-serif font-extrabold text-[#120808] tracking-tight leading-[1.1] mb-2 text-4xl">
-            Tarneit Fresh Meats
-          </h1>
-          <p className="font-serif font-bold text-brand-secondary text-xl mb-4">
-            Crafted with Care.
-          </p>
-
-          <div className="w-16 h-1 bg-brand-secondary rounded-full mb-4" />
-
-          <p className="text-gray-600 text-sm leading-relaxed mb-6 max-w-[280px]">
-            Sourced from pasture-raised Australian farms, prepared daily by master butchers under strict Zabihah Halal certified standards.
-          </p>
-
-          {/* Badges */}
-          <div className="flex flex-col gap-3 w-full max-w-[280px] mb-8">
-            <div className="flex items-center gap-3 bg-white/95 border border-brand-secondary/20 px-4 py-3 rounded-sm shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#2C5F2D] animate-pulse" />
-              <span className="text-[#120808] text-[11px] font-bold uppercase tracking-wider">100% Halal Certified</span>
-            </div>
-            <div className="flex items-center gap-3 bg-white/95 border border-[#D4AF37]/30 px-4 py-3 rounded-sm shadow-sm">
-              <Award className="text-[#D4AF37] w-4 h-4" />
-              <span className="text-[#120808] text-[11px] font-bold uppercase tracking-wider">Premium Quality</span>
-            </div>
-          </div>
-
-          {/* Mobile Hero Image */}
-          <div className="w-full aspect-[4/3] rounded-md overflow-hidden border border-brand-primary-90 shadow-lg mb-8 relative bg-gray-100">
-            <div className="absolute inset-0 bg-brand-neutral/10 pointer-events-none z-10" />
-            <img
-              src="/frames/ezgif-frame-160.jpg"
-              alt="Premium butcher display"
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                e.currentTarget.src = 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=800&q=80';
-              }}
-            />
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col gap-3 w-full max-w-[280px]">
-            <Link href="/products" className="w-full py-4 text-xs font-bold uppercase tracking-wider text-white rounded-sm bg-brand-primary shadow-sm active:scale-[0.98] transition-transform flex justify-center items-center">
-              Shop Our Products
-            </Link>
-            <Link href="/contact" className="w-full py-4 text-xs font-bold uppercase tracking-wider text-brand-primary rounded-sm border-2 border-brand-primary active:bg-brand-primary active:text-white transition-colors flex justify-center items-center">
-              Visit Our Store
-            </Link>
-          </div>
-        </div>
-      </div>
 
       {/* ─── Pre-loader ─── */}
       {!isLoaded && (
-        <div className="fixed inset-0 z-[100] hidden md:flex flex-col items-center justify-center bg-brand-surface">
+        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-brand-surface">
           <div className="relative w-24 h-24">
             <svg className="w-full h-full -rotate-90" viewBox="0 0 96 96">
               <circle cx="48" cy="48" r="42" stroke="rgba(216, 27, 96, 0.08)" strokeWidth="2" fill="none" />
@@ -261,7 +196,7 @@ export default function ScrollytellingSection() {
       {/* ─── Canvas ─── */}
       <canvas
         ref={canvasRef}
-        className="hidden md:block"
+        className=""
         style={{
           ...canvasStyle,
           width: '100vw',
@@ -275,7 +210,7 @@ export default function ScrollytellingSection() {
 
       {/* ─── Overlay layer ─── */}
       <div
-        className="hidden md:block"
+        className=""
         style={{
           ...overlayStyle,
           width: '100vw',
