@@ -24,7 +24,7 @@ export default function ScrollytellingSection() {
   const canvasH = () =>
     typeof window !== 'undefined' ? window.innerHeight - NAV_HEIGHT : 624;
 
-  // Draw a frame — "contain" scaling so butcher never overflows or gets cropped
+  // Draw a frame — "cover" scaling on portrait, "contain" on landscape
   const drawFrame = useCallback((frameIndex: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -39,8 +39,9 @@ export default function ScrollytellingSection() {
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
 
-    // "contain" — whole image visible, padded sides
-    const scale = Math.min(cw / iw, ch / ih);
+    // Use "cover" on portrait (mobile/tablet) to fill the screen, and "contain" on landscape
+    const isPortrait = cw < ch;
+    const scale = isPortrait ? Math.max(cw / iw, ch / ih) : Math.min(cw / iw, ch / ih);
     const dw = iw * scale;
     const dh = ih * scale;
     const dx = (cw - dw) / 2;
@@ -51,12 +52,19 @@ export default function ScrollytellingSection() {
     ctx.drawImage(img, dx, dy, dw, dh);
   }, []);
 
-  // Resize canvas
+  // Resize canvas with high-DPI (Retina) support
   const resizeCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.width = window.innerWidth;
-    canvas.height = canvasH();
+    const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+    const logicalW = window.innerWidth;
+    const logicalH = canvasH();
+
+    canvas.width = logicalW * dpr;
+    canvas.height = logicalH * dpr;
+    canvas.style.width = `${logicalW}px`;
+    canvas.style.height = `${logicalH}px`;
+
     drawFrame(currentFrameRef.current);
   }, [drawFrame]);
 
@@ -143,9 +151,10 @@ export default function ScrollytellingSection() {
   const getBlurFilter = (progress: number) => {
     if (progress <= 0.14) {
       // Phase 0/1: Splash screen blur fading to sharp
-      // 0.0 -> 20px, 0.14 -> 0px
+      // 0.0 -> 20px (10px on mobile), 0.14 -> 0px
       const p = progress / 0.14;
-      const blur = 20 * (1 - p);
+      const maxBlur = typeof window !== 'undefined' && window.innerWidth < 768 ? 10 : 20;
+      const blur = maxBlur * (1 - p);
       return `blur(${blur}px)`;
     } else {
       // Once scrolled past the splash, the blur is gone
