@@ -60,8 +60,8 @@ export default function ScrollytellingSection() {
     drawFrame(currentFrameRef.current);
   }, [drawFrame]);
 
-    // Preload frames
-
+  // Preload frames
+  useEffect(() => {
     let loaded = 0;
     const imgs: HTMLImageElement[] = [];
     imagesRef.current = imgs;
