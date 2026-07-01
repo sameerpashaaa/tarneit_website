@@ -66,7 +66,7 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="bg-brand-surface min-h-[80dvh] pt-[110px] pb-24 text-brand-neutral">
+      <div className="bg-brand-surface min-h-[80dvh] pt-[90px] md:pt-[110px] pb-16 md:pb-24 text-brand-neutral">
         <div className="container mx-auto px-6 md:px-12">
           <div className="max-w-md mx-auto text-center bg-brand-primary-90/30 p-10 rounded-md border border-brand-primary-90 shadow-sm">
             <div className="w-20 h-20 bg-brand-primary-90 border border-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -89,7 +89,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="bg-brand-surface min-h-[100dvh] pt-[110px] pb-24 text-brand-neutral">
+    <div className="bg-brand-surface min-h-[100dvh] pt-[90px] md:pt-[110px] pb-16 md:pb-24 text-brand-neutral">
       <div className="container mx-auto px-6 md:px-12">
         <div className="mb-10 border-b border-brand-primary-90 pb-6">
           <span className="text-xs font-bold uppercase tracking-widest text-brand-secondary mb-2 block font-sans">Checkout Process</span>

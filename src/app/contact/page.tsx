@@ -47,7 +47,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-brand-surface min-h-[100dvh] pt-[76px] text-brand-neutral">
+    <div className="bg-brand-surface min-h-[100dvh] pt-[72px] md:pt-[96px] text-brand-neutral">
       {/* Hero Section */}
       <section className="relative py-24 bg-brand-primary-90/40 border-b border-brand-primary-90 overflow-hidden">
         <div className="container mx-auto px-6 md:px-12 relative z-10">
@@ -138,13 +138,13 @@ export default function ContactPage() {
               {/* Map container with filter mapping to dark mode */}
               <div className="rounded-md overflow-hidden border border-brand-primary-90 shadow-sm h-[240px] bg-brand-primary-90/10 relative group">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3150.3129536128087!2d144.6865239121731!3d-37.85300947184285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad689d06b539fa9%3A0xe54e60c87893c52e!2sTarneit%20Fresh%20Meats!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3150.8713120987713!2d144.67125177608588!3d-37.83989843553243!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad68ee1fc775e79%3A0x590e94c8cb7b831e!2sTarneit%20Fresh%20Meats!5e0!3m2!1sen!2sin!4v1782924376753!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
                   style={{ border: 0, filter: 'grayscale(0.1) contrast(1.1)' }}
                   allowFullScreen={true}
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   title="Tarneit Fresh Meats Location Map"
                   className="absolute inset-0 w-full h-full"
                 />

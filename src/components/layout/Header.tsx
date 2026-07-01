@@ -39,8 +39,8 @@ export default function Header() {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 flex items-center border-b ${
         isScrolled 
-          ? 'h-[80px] bg-brand-surface shadow-md border-brand-primary-90' 
-          : 'h-[96px] bg-brand-surface/95 border-brand-primary-90/50'
+          ? 'h-[72px] md:h-[80px] bg-brand-surface shadow-md border-brand-primary-90' 
+          : 'h-[80px] md:h-[96px] bg-brand-surface/95 border-brand-primary-90/50'
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -144,7 +144,7 @@ export default function Header() {
       {/* Mobile Navigation Dropdown */}
       {isMenuOpen && (
         <nav className={`absolute left-0 w-full bg-brand-surface border-b border-brand-primary-90 py-6 px-8 flex flex-col space-y-4 md:hidden shadow-lg animate-in fade-in slide-in-from-top-5 duration-350 z-50 transition-all duration-300 ${
-          isScrolled ? 'top-[80px]' : 'top-[96px]'
+          isScrolled ? 'top-[72px]' : 'top-[80px]'
         }`}>
           {navLinks.map((link) => {
             const isActive = pathname === link.href;

@@ -37,7 +37,7 @@ export default async function ProductsPage() {
   }
 
   return (
-    <div className="bg-brand-surface min-h-[100dvh] pt-[110px] pb-24 text-brand-neutral">
+    <div className="bg-brand-surface min-h-[100dvh] pt-[90px] md:pt-[110px] pb-16 md:pb-24 text-brand-neutral">
       <div className="container mx-auto px-6 md:px-12">
         <ProductGridClient
           initialProducts={allProducts}

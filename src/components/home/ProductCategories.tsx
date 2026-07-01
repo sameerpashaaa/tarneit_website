@@ -108,7 +108,7 @@ export default function ProductCategories() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-6 md:gap-8">
           {categories.map((category) => (
             <Link
               key={category.slug}
@@ -116,27 +116,29 @@ export default function ProductCategories() {
               className={`group block relative rounded-md overflow-hidden border ${category.border} shadow-sm transition-all duration-300 hover:scale-[1.01] hover:shadow-md ${category.gridSpan}`}
             >
               {/* Card layout body */}
-              <div className={`${category.bg} p-8 h-full flex flex-col justify-between min-h-[260px] relative z-10`}>
+              <div className={`${category.bg} p-6 md:p-8 h-full flex flex-col justify-between min-h-[200px] md:min-h-[260px] relative z-10`}>
                 
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <CategoryIcon slug={category.slug} />
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-brand-secondary bg-brand-secondary/5 px-2.5 py-1 rounded-sm border border-brand-secondary/20 flex items-center space-x-1">
+                  <div className="flex items-center justify-between mb-4 md:mb-6">
+                    <div className="scale-75 md:scale-100 origin-left">
+                      <CategoryIcon slug={category.slug} />
+                    </div>
+                    <span className="text-[9px] md:text-[10px] uppercase font-bold tracking-widest text-brand-secondary bg-brand-secondary/5 px-2 md:px-2.5 py-1 rounded-sm border border-brand-secondary/20 flex items-center space-x-1">
                       <Flame size={10} className="text-brand-secondary" />
                       <span>Fresh Cut</span>
                     </span>
                   </div>
                   
-                  <h3 className="font-serif text-2xl text-brand-neutral font-bold tracking-tight mb-3 group-hover:text-brand-primary transition-colors">
+                  <h3 className="font-serif text-xl md:text-2xl text-brand-neutral font-bold tracking-tight mb-2 md:mb-3 group-hover:text-brand-primary transition-colors">
                     {category.name}
                   </h3>
                   
-                  <p className="text-brand-neutral/75 text-sm leading-relaxed mb-6 font-sans">
+                  <p className="text-brand-neutral/75 text-xs md:text-sm leading-relaxed mb-4 md:mb-6 font-sans">
                     {category.description}
                   </p>
                 </div>
 
-                <div className="flex items-center space-x-2 text-brand-primary font-bold text-xs uppercase tracking-wider group-hover:translate-x-1.5 transition-transform duration-300">
+                <div className="flex items-center space-x-2 text-brand-primary font-bold text-[10px] md:text-xs uppercase tracking-wider group-hover:translate-x-1.5 transition-transform duration-300 mt-2">
                   <span>Shop Collection</span>
                   <ArrowRight size={14} />
                 </div>

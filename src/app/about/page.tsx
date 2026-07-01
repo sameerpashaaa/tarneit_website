@@ -34,7 +34,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="bg-brand-surface min-h-[100dvh] pt-[76px] text-brand-neutral">
+    <div className="bg-brand-surface min-h-[100dvh] pt-[72px] md:pt-[96px] text-brand-neutral">
       {/* Hero Section */}
       <section className="relative py-24 bg-brand-primary-90/40 border-b border-brand-primary-90 overflow-hidden">
         <div className="container mx-auto px-6 md:px-12 relative z-10">

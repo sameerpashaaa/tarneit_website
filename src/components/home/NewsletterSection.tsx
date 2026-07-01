@@ -36,20 +36,20 @@ export default function NewsletterSection() {
   };
 
   return (
-    <section className="py-24 bg-brand-surface relative overflow-hidden border-t border-brand-primary-90" id="newsletter">
-      <div className="container mx-auto px-6 md:px-12 max-w-4xl relative z-10">
-        <div className="bg-brand-primary-90/30 rounded-md border border-brand-primary-90 p-8 md:p-16 text-center">
+    <section className="py-16 md:py-24 bg-brand-surface relative overflow-hidden border-t border-brand-primary-90" id="newsletter">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-4xl relative z-10">
+        <div className="bg-brand-primary-90/30 rounded-md border border-brand-primary-90 p-6 sm:p-8 md:p-16 text-center">
           
-          <div className="inline-flex items-center space-x-2 text-brand-secondary mb-6 font-sans">
+          <div className="inline-flex items-center space-x-2 text-brand-secondary mb-4 md:mb-6 font-sans">
             <Sparkles size={16} />
-            <span className="text-xs font-bold uppercase tracking-widest">Weekly Newsletter</span>
+            <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest">Weekly Newsletter</span>
           </div>
 
-          <h2 className="font-serif text-3xl md:text-5xl text-brand-neutral font-bold tracking-tight mb-4">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl text-brand-neutral font-bold tracking-tight mb-3 md:mb-4">
             Stay Fresh—Get Weekly Specials.
           </h2>
           
-          <p className="text-brand-neutral/70 text-sm md:text-base max-w-xl mx-auto mb-10 leading-relaxed font-sans">
+          <p className="text-brand-neutral/70 text-sm md:text-base max-w-xl mx-auto mb-8 md:mb-10 leading-relaxed font-sans">
             Subscribe to receive updates on fresh weekly cuts, exclusive discounts, cooking tutorials, and our master butchers&apos; top tips.
           </p>
 
