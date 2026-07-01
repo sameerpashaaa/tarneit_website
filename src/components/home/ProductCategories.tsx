@@ -1,0 +1,150 @@
+'use client';
+
+import Link from 'next/link';
+import { ArrowRight, Flame } from 'lucide-react';
+
+const categories = [
+  {
+    name: 'Premium Beef',
+    slug: 'beef',
+    description: 'Fine marbled rump steak, scotch fillet, and premium lean mince.',
+    bg: 'bg-brand-primary-90/80',
+    border: 'border-brand-primary/20',
+    gridSpan: 'md:col-span-4'
+  },
+  {
+    name: 'Tender Lamb',
+    slug: 'lamb',
+    description: 'Succulent lamb chops, whole roasting legs, and tender shoulder cuts.',
+    bg: 'bg-brand-surface',
+    border: 'border-brand-secondary/20',
+    gridSpan: 'md:col-span-2'
+  },
+  {
+    name: 'Free-Range Chicken',
+    slug: 'chicken',
+    description: 'Skinless breast fillets, juicy thigh fillets, drumsticks, and wings.',
+    bg: 'bg-brand-surface',
+    border: 'border-brand-primary-90',
+    gridSpan: 'md:col-span-2'
+  },
+  {
+    name: 'Tender Goat',
+    slug: 'goat',
+    description: 'Fresh curry cut and tender goat leg cuts for slow-cooked perfection.',
+    bg: 'bg-brand-surface',
+    border: 'border-brand-tertiary/20',
+    gridSpan: 'md:col-span-2'
+  },
+  {
+    name: 'Specialty & Marinated',
+    slug: 'specialty',
+    description: 'Pre-marinated kebabs, spiced lamb kofta, and premium sausages.',
+    bg: 'bg-brand-surface',
+    border: 'border-brand-accent-magenta/20',
+    gridSpan: 'md:col-span-2'
+  }
+];
+
+function CategoryIcon({ slug }: { slug: string }) {
+  switch (slug) {
+    case 'beef':
+      return (
+        <svg className="w-12 h-12 text-brand-primary stroke-[1.25]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 2C6.5 2 2 6.5 2 12c0 4.5 3 7.5 7 9 2 .7 4 .2 5.5-1 2-1.5 5-2 6-4.5.8-2 .5-4.5-.5-6.5-1.5-3-4.5-7-8-7z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M16 11c-1 0-2 .5-2 1.5s1 1.5 2 1.5 2-.5 2-1.5-1-1.5-2-1.5z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M18 12.5h2M14 12.5H8.5c-2.5 0-4.5-1.5-4.5-3.5" />
+        </svg>
+      );
+    case 'lamb':
+      return (
+        <svg className="w-12 h-12 text-brand-secondary stroke-[1.25]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 6a6 6 0 00-6 6c0 1.62.64 3.09 1.69 4.19M16.31 16.19A5.99 5.99 0 0018 12c0-3.31-2.69-6-6-6" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 12h3M12 10.5v3" />
+        </svg>
+      );
+    case 'chicken':
+      return (
+        <svg className="w-12 h-12 text-brand-primary-60 stroke-[1.25]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 3c-1.2 0-2.4.4-3.4 1.2M7.2 6.2c-1.8 1.8-2.6 4.3-2.2 6.8l.5 3.3c.2 1.2.9 2.2 2 2.7l3 1.5c1 .5 2.2.5 3.2 0l3-1.5c1.1-.5 1.8-1.5 2-2.7l.5-3.3c.4-2.5-.4-5-2.2-6.8l-1.4-1.4C14.4 3.4 13.2 3 12 3z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM15 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 13v3M10 14.5h4" />
+        </svg>
+      );
+    case 'goat':
+      return (
+        <svg className="w-12 h-12 text-brand-tertiary stroke-[1.25]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 8.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5S10 10.83 10 10s-.67-1.5-1.5-1.5zM15.5 8.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5S17 10.83 17 10s-.67-1.5-1.5-1.5z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 14c-2 0-3.5-1-3.5-2.5S10 9.5 12 9.5s3.5 1 3.5 2.5S14 14 12 14z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 12h12" />
+        </svg>
+      );
+    case 'specialty':
+    default:
+      return (
+        <svg className="w-12 h-12 text-brand-accent-magenta stroke-[1.25]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 21l14-14M19 3l-6 6M12 12L7 17M8 8l8 8" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M7 5a2 2 0 11-4 0 2 2 0 014 0zM21 19a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      );
+  }
+}
+
+export default function ProductCategories() {
+  return (
+    <section className="py-24 bg-brand-surface relative overflow-hidden" id="categories">
+      <div className="absolute w-[500px] h-[500px] rounded-full bg-brand-primary-90/30 blur-[120px] pointer-events-none -top-1/4 -left-1/4" />
+      
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="text-center mb-16">
+          <span className="text-xs font-bold uppercase tracking-widest text-brand-secondary">Explore Our Selection</span>
+          <h2 className="font-serif text-4xl md:text-5xl text-brand-neutral font-bold tracking-tight mt-3">
+            Premium Meat Categories.
+          </h2>
+          <p className="text-brand-neutral/70 text-sm md:text-base mt-4 max-w-2xl mx-auto">
+            Choose from our curated range of 100% Halal certified, pasture-raised meats, hand-trimmed fresh daily.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-8">
+          {categories.map((category) => (
+            <Link
+              key={category.slug}
+              href={`/products?category=${category.slug}`}
+              className={`group block relative rounded-md overflow-hidden border ${category.border} shadow-sm transition-all duration-300 hover:scale-[1.01] hover:shadow-md ${category.gridSpan}`}
+            >
+              {/* Card layout body */}
+              <div className={`${category.bg} p-8 h-full flex flex-col justify-between min-h-[260px] relative z-10`}>
+                
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <CategoryIcon slug={category.slug} />
+                    <span className="text-[10px] uppercase font-bold tracking-widest text-brand-secondary bg-brand-secondary/5 px-2.5 py-1 rounded-sm border border-brand-secondary/20 flex items-center space-x-1">
+                      <Flame size={10} className="text-brand-secondary" />
+                      <span>Fresh Cut</span>
+                    </span>
+                  </div>
+                  
+                  <h3 className="font-serif text-2xl text-brand-neutral font-bold tracking-tight mb-3 group-hover:text-brand-primary transition-colors">
+                    {category.name}
+                  </h3>
+                  
+                  <p className="text-brand-neutral/75 text-sm leading-relaxed mb-6 font-sans">
+                    {category.description}
+                  </p>
+                </div>
+
+                <div className="flex items-center space-x-2 text-brand-primary font-bold text-xs uppercase tracking-wider group-hover:translate-x-1.5 transition-transform duration-300">
+                  <span>Shop Collection</span>
+                  <ArrowRight size={14} />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
