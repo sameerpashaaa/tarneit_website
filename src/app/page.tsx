@@ -23,14 +23,14 @@ export default async function HomePage() {
   } catch (err) {
     console.warn("⚠️ Database connection failed on homepage. Loading fallback premium mock products instead.");
     featuredProducts = [
-      { id: 1, name: 'Premium Beef Scotch Fillet', price: '32.99', unit: 'kg', image: null, inStock: true },
-      { id: 2, name: 'Tender Lamb Chops', price: '22.99', unit: 'kg', image: null, inStock: true },
-      { id: 3, name: 'Whole Free-Range Chicken', price: '8.99', unit: 'kg', image: null, inStock: true },
-      { id: 4, name: 'Marinated Beef Kebabs', price: '19.99', unit: 'kg', image: null, inStock: true },
-      { id: 5, name: 'Beef T-Bone Steak', price: '28.99', unit: 'kg', image: null, inStock: true },
-      { id: 6, name: 'Lamb Leg (Whole)', price: '19.99', unit: 'kg', image: null, inStock: true },
-      { id: 7, name: 'Chicken Breast Fillets', price: '14.99', unit: 'kg', image: null, inStock: true },
-      { id: 8, name: 'Premium Beef Mince', price: '15.99', unit: 'kg', image: null, inStock: true },
+      { id: 1, name: 'Premium Beef Scotch Fillet', price: '32.99', unit: 'kg', image: '/images/products/beef-scotch-fillet.jpg', inStock: true },
+      { id: 2, name: 'Tender Lamb Chops', price: '22.99', unit: 'kg', image: '/images/products/lamb-chops.jpg', inStock: true },
+      { id: 3, name: 'Whole Free-Range Chicken', price: '8.99', unit: 'kg', image: '/images/products/whole-chicken.jpg', inStock: true },
+      { id: 4, name: 'Marinated Beef Kebabs', price: '19.99', unit: 'kg', image: '/images/products/beef-kebabs.jpg', inStock: true },
+      { id: 5, name: 'Beef T-Bone Steak', price: '28.99', unit: 'kg', image: '/images/products/beef-tbone-steak.jpg', inStock: true },
+      { id: 6, name: 'Lamb Leg (Whole)', price: '19.99', unit: 'kg', image: '/images/products/lamb-leg.jpg', inStock: true },
+      { id: 7, name: 'Chicken Breast Fillets', price: '14.99', unit: 'kg', image: '/images/products/chicken-breast.jpg', inStock: true },
+      { id: 8, name: 'Premium Beef Mince', price: '15.99', unit: 'kg', image: '/images/products/beef-mince.jpg', inStock: true },
     ];
   }
 

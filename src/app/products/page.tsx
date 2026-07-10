@@ -23,16 +23,16 @@ export default async function ProductsPage() {
     ];
 
     allProducts = [
-      { id: 1, categoryId: 1, name: 'Premium Beef Mince', slug: 'premium-beef-mince', price: '15.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Lean premium quality beef mince, perfect for burgers and meatballs' },
-      { id: 2, categoryId: 1, name: 'Beef Rump Steak', slug: 'beef-rump-steak', price: '24.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Tender rump steak, ideal for grilling' },
-      { id: 3, categoryId: 1, name: 'Beef T-Bone Steak', slug: 'beef-tbone-steak', price: '28.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Classic T-bone steak with rich flavor' },
-      { id: 4, categoryId: 1, name: 'Beef Scotch Fillet', slug: 'beef-scotch-fillet', price: '32.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Premium scotch fillet steak' },
-      { id: 5, categoryId: 2, name: 'Lamb Leg', slug: 'lamb-leg', price: '19.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Whole lamb leg, perfect for roasting' },
-      { id: 6, categoryId: 2, name: 'Lamb Chops', slug: 'lamb-chops', price: '22.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Tender lamb chops for grilling' },
-      { id: 7, categoryId: 3, name: 'Whole Chicken', slug: 'whole-chicken', price: '8.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Fresh whole chicken' },
-      { id: 8, categoryId: 3, name: 'Chicken Breast Fillets', slug: 'chicken-breast-fillets', price: '14.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Skinless chicken breast fillets' },
-      { id: 9, categoryId: 4, name: 'Goat Curry Cut', slug: 'goat-curry-cut', price: '16.99', unit: 'kg', image: null, inStock: false, featured: false, createdAt: new Date(), description: 'Goat meat cut for curry' },
-      { id: 10, categoryId: 5, name: 'Beef Kebabs (Marinated)', slug: 'beef-kebabs-marinated', price: '19.99', unit: 'kg', image: null, inStock: true, featured: true, createdAt: new Date(), description: 'Pre-marinated beef kebabs ready for BBQ' },
+      { id: 1, categoryId: 1, name: 'Premium Beef Mince', slug: 'premium-beef-mince', price: '15.99', unit: 'kg', image: '/images/products/beef-mince.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Lean premium quality beef mince, perfect for burgers and meatballs' },
+      { id: 2, categoryId: 1, name: 'Beef Rump Steak', slug: 'beef-rump-steak', price: '24.99', unit: 'kg', image: '/images/products/beef-rump-steak.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Tender rump steak, ideal for grilling' },
+      { id: 3, categoryId: 1, name: 'Beef T-Bone Steak', slug: 'beef-tbone-steak', price: '28.99', unit: 'kg', image: '/images/products/beef-tbone-steak.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Classic T-bone steak with rich flavor' },
+      { id: 4, categoryId: 1, name: 'Beef Scotch Fillet', slug: 'beef-scotch-fillet', price: '32.99', unit: 'kg', image: '/images/products/beef-scotch-fillet.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Premium scotch fillet steak' },
+      { id: 5, categoryId: 2, name: 'Lamb Leg', slug: 'lamb-leg', price: '19.99', unit: 'kg', image: '/images/products/lamb-leg.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Whole lamb leg, perfect for roasting' },
+      { id: 6, categoryId: 2, name: 'Lamb Chops', slug: 'lamb-chops', price: '22.99', unit: 'kg', image: '/images/products/lamb-chops.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Tender lamb chops for grilling' },
+      { id: 7, categoryId: 3, name: 'Whole Chicken', slug: 'whole-chicken', price: '8.99', unit: 'kg', image: '/images/products/whole-chicken.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Fresh whole chicken' },
+      { id: 8, categoryId: 3, name: 'Chicken Breast Fillets', slug: 'chicken-breast-fillets', price: '14.99', unit: 'kg', image: '/images/products/chicken-breast.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Skinless chicken breast fillets' },
+      { id: 9, categoryId: 4, name: 'Goat Curry Cut', slug: 'goat-curry-cut', price: '16.99', unit: 'kg', image: '/images/products/goat-curry-cut.jpg', inStock: false, featured: false, createdAt: new Date(), description: 'Goat meat cut for curry' },
+      { id: 10, categoryId: 5, name: 'Beef Kebabs (Marinated)', slug: 'beef-kebabs-marinated', price: '19.99', unit: 'kg', image: '/images/products/beef-kebabs.jpg', inStock: true, featured: true, createdAt: new Date(), description: 'Pre-marinated beef kebabs ready for BBQ' },
     ];
   }
 
